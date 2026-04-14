@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative &amp; Content</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAFAF8;
+      color: #1A1A1A;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      padding: 80px 0 48px;
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      color: #6B8F4E;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 28px;
+      transition: opacity 0.25s;
+    }
+    .back-link:hover { opacity: 0.65; }
+
+    .page-header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1A1A1A;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .page-header .subtitle {
+      font-size: 0.95rem;
+      color: #4a4a4a;
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    /* ── Project Block ── */
+    .project-block {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    }
+    .project-block:last-child {
+      margin-bottom: 80px;
+    }
+
+    /* Top row: title + tags */
+    .project-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-top h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #EEF4E8;
+      color: #5a7840;
+      letter-spacing: 0.3px;
+    }
+
+    /* Insight line */
+    .insight {
+      font-size: 0.9rem;
+      color: #6B8F4E;
+      font-style: italic;
+      font-weight: 500;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* Visual sections */
+    .visual-section {
+      margin-bottom: 28px;
+    }
+
+    .visual-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    /* Hero image */
+    .img-hero {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* 2-column image grid — preserve natural aspect ratio */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .img-grid img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Panoramic strip */
+    .img-wide {
+      width: 100%;
+      aspect-ratio: 21 / 8;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Video */
+    .video-embed {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 12px;
+      display: block;
+      background: #1a1a1a;
+    }
+
+    /* 2-column video row for vertical videos */
+    .video-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .video-row video {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      background: #1a1a1a;
+    }
+
+    /* Button row */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: 28px;
+    }
+
+    .btn-dark {
+      display: inline-block;
+      padding: 10px 24px;
+      background: #1A1A1A;
+      color: #ffffff;
+      border-radius: 24px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s;
+      border: none;
+    }
+    .btn-dark:hover {
+      background: #333333;
+    }
+
+    /* Meta section */
+    .meta-section {
+      border-top: 1px solid #f0f0f0;
+      padding-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .meta-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6B8F4E;
+      margin-bottom: 10px;
+    }
+
+    .meta-section p {
+      font-size: 0.88rem;
+      color: #4a4a4a;
+      line-height: 1.65;
+    }
+
+    .meta-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .meta-section ul li {
+      font-size: 0.85rem;
+      color: #4a4a4a;
+      padding-left: 15px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .meta-section ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #6B8F4E;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .img-grid { grid-template-columns: 1fr 1fr; }
+      .video-row { grid-template-columns: 1fr 1fr; }
+      .meta-section { grid-template-columns: 1fr; }
+      .project-top { flex-direction: column; gap: 8px; }
+      .project-block { padding: 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .img-grid { grid-template-columns: 1fr; }
+      .video-row { grid-template-columns: 1fr; }
+      .project-block { padding: 20px; }
+      .page-header h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+      <h1>Creative &amp; Content</h1>
+      <p class="subtitle">A selection of visual and campaign work focused on brand storytelling, content direction, and presentation design.</p>
+    </div>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- Project 1: Patagonia Brand Storytelling     -->
+    <!-- ════════════════════════════════════════════ -->
+    <div class="project-block" id="patagonia">
+
+      <div class="project-top">
+        <h2>Patagonia Brand Storytelling</h2>
+        <div class="tags">
+          <span class="tag">Brand</span>
+          <span class="tag">Visual</span>
+          <span class="tag">Storytelling</span>
+        </div>
+      </div>
+
+      <p class="insight">Translating sustainability values into a cohesive visual narrative through structured storytelling and minimal design.</p>
+
+      <!-- Section A: Key Visual -->
+      <div class="visual-section">
+        <p class="visual-label">Key Visual</p>
+        <img src="../pata image1.jpg" alt="Patagonia – Key Visual" class="img-hero">
+      </div>
+
+      <!-- Section B: Visual System -->
+      <div class="visual-section">
+        <p class="visual-label">Visual System</p>
+        <div class="img-grid">
+          <img src="../pata image2.jpg" alt="Patagonia – Slide 2">
+          <img src="../pata image3.jpg" alt="Patagonia – Slide 3">
+          <img src="../pata image4.png" alt="Patagonia – Slide 4">
+        </div>
+      </div>
+
+      <!-- Section C: Layout Detail -->
+      <div class="visual-section">
+        <p class="visual-label">Layout Detail</p>
+        <img src="../pata image5.png" alt="Patagonia – Layout Detail" class="img-wide">
+      </div>
+
+      <!-- Button -->
+      <div class="btn-row">
+        <a href="../Patagonia Report.pdf" class="btn-dark" target="_blank">View Full Deck (PDF) &rarr;</a>
+      </div>
+
+      <!-- Meta -->
+      <div class="meta-section">
+        <div>
+          <p class="meta-label">My Contribution</p>
+          <p>Developed the visual storytelling framework and designed a consistent minimal system that communicates Patagonia's sustainability values with clarity and coherence.</p>
+        </div>
+        <div>
+          <p class="meta-label">What This Demonstrates</p>
+          <ul>
+            <li>Brand narrative structuring and visual system design</li>
+            <li>Translating abstract values into clear, consistent visual language</li>
+            <li>Design as a communication tool — not decoration</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════ -->
+    <!-- Project 2: Miu Miu Campaign                 -->
+    <!-- ════════════════════════════════════════════ -->
+    <div class="project-block" id="miumiu">
+
+      <div class="project-top">
+        <h2>Miu Miu Campaign</h2>
+        <div class="tags">
+          <span class="tag">Campaign</span>
+          <span class="tag">Creative</span>
+          <span class="tag">Content</span>
+        </div>
+      </div>
+
+      <p class="insight">A digital-first campaign concept combining fashion aesthetics with immersive storytelling and AI-generated content.</p>
+
+      <!-- Section A: Key Visual -->
+      <div class="visual-section">
+        <p class="visual-label">Key Visual</p>
+        <img src="../miumiu image.jpg" alt="Miu Miu Campaign – Key Visual" class="img-hero">
+      </div>
+
+      <!-- Section B: Campaign Videos (vertical, side by side) -->
+      <div class="visual-section">
+        <p class="visual-label">Campaign Videos</p>
+        <div class="video-row">
+          <video controls preload="metadata">
+            <source src="../MIUMIU VIDEO 1.mp4" type="video/mp4">
+          </video>
+          <video controls preload="metadata">
+            <source src="../MIUMIU VIDEO 2.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <!-- Button -->
+      <div class="btn-row">
+        <a href="../Miu Miu Campaign.pdf" class="btn-dark" target="_blank">View Full Deck (PDF) &rarr;</a>
+      </div>
+
+      <!-- Meta -->
+      <div class="meta-section">
+        <div>
+          <p class="meta-label">My Contribution</p>
+          <p>Led campaign concept development, visual storytelling direction, AI-generated content creation, and structured KOL amplification strategy.</p>
+        </div>
+        <div>
+          <p class="meta-label">What This Demonstrates</p>
+          <ul>
+            <li>Integrating AI-generated visuals into cohesive campaign storytelling</li>
+            <li>Digital-first creative direction aligned with luxury brand identity</li>
+            <li>Full-funnel campaign thinking from concept to amplification</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

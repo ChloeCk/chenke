@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gen Z E-commerce Behavior Study</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:#E8EFD2;color:#2D2D2D;line-height:1.6}
+    .container{max-width:800px;margin:0 auto;padding:0 24px}
+    section{padding:38px 0}
+    section:nth-of-type(odd){background:#FFFFFF}
+    section:nth-of-type(even){background:#F7F9F5}
+    .label{font-size:.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#6B8F4E;margin-bottom:8px}
+    h1{font-size:2rem;font-weight:700;line-height:1.3}
+    h2{font-size:1.3rem;font-weight:700;margin-bottom:16px}
+    h3{font-size:1rem;font-weight:600;margin-bottom:8px}
+    p{font-size:.92rem;color:#4a4a4a;line-height:1.7}
+    .btn{display:inline-block;padding:8px 20px;border:1.5px solid #6B8F4E;border-radius:24px;font-size:.85rem;font-weight:500;color:#6B8F4E;background:transparent;text-decoration:none;transition:background .3s,color .3s}
+    .btn:hover{background:#6B8F4E;color:#fff}
+    #project-header{padding:80px 0 48px}
+    .back-link{font-size:.85rem;color:#6B8F4E;text-decoration:none;font-weight:500;display:inline-block;margin-bottom:24px;transition:opacity .3s}
+    .back-link:hover{opacity:.7}
+    .subtitle{font-size:1rem;color:#6B8F4E;font-weight:500;margin-top:8px}
+    .text-block{margin-bottom:24px}
+    .text-block:last-child{margin-bottom:0}
+    #role ul,#reflection ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+    #role ul li,#reflection ul li{font-size:.9rem;color:#4a4a4a;padding-left:14px;position:relative;line-height:1.6}
+    #role ul li::before,#reflection ul li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#6B8F4E}
+    .approach-step{margin-bottom:28px}
+    .approach-step:last-child{margin-bottom:0}
+    .step-item{margin-bottom:24px}
+    .step-item:last-child{margin-bottom:0}
+    .step-num{font-size:.78rem;font-weight:700;color:#6B8F4E;letter-spacing:1px;margin-bottom:4px}
+    .output-list{display:flex;flex-wrap:wrap;gap:10px}
+    .reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .reflection-col h3{color:#6B8F4E;margin-bottom:12px}
+    @media(max-width:768px){.reflection-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+  <section id="project-header">
+    <div class="container">
+      <a href="cat-data-insight.html" class="back-link">&larr; Back to Data &amp; Consumer Insight</a>
+      <h1>Gen Z E-commerce Behavior Study</h1>
+      <p class="subtitle">Survey-based research on cross-border purchasing drivers among Gen Z consumers</p>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="container">
+      <h2>Project Overview</h2>
+      <div class="text-block">
+        <p class="label">Background</p>
+        <p>A consumer behavior course required teams to design and execute primary research on a marketing-relevant topic. Our team chose to investigate what drives Gen Z consumers to purchase from cross-border e-commerce platforms versus domestic alternatives.</p>
+      </div>
+      <div class="text-block">
+        <p class="label">Objective</p>
+        <p>Identify the top factors influencing cross-border purchase decisions among 18-25 year-olds and quantify their relative importance using statistical analysis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="role">
+    <div class="container">
+      <h2>My Role</h2>
+      <ul>
+        <li>Designed the survey instrument including scale development and pilot testing</li>
+        <li>Conducted regression analysis to identify significant predictors of purchase intent</li>
+        <li>Translated statistical findings into actionable marketing recommendations</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="container">
+      <h2>Approach</h2>
+      <div class="approach-step">
+        <p class="label">User Insight</p>
+        <p>Reviewed existing literature on cross-border e-commerce adoption and identified five hypothesized drivers: price advantage, product uniqueness, platform trust, social influence, and delivery reliability.</p>
+      </div>
+      <div class="approach-step">
+        <p class="label">Strategy Design</p>
+        <p>Developed a structured questionnaire with Likert-scale items for each driver, validated through a 30-person pilot study. Distributed the final survey to 300+ respondents across Chinese universities.</p>
+      </div>
+      <div class="approach-step">
+        <p class="label">Execution Logic</p>
+        <p>Applied multiple regression analysis to determine which factors significantly predicted purchase intent. Controlled for demographics and platform usage frequency.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="execution">
+    <div class="container">
+      <h2>Execution</h2>
+      <div class="step-item">
+        <p class="step-num">Step 1</p>
+        <h3>Survey Design &amp; Pilot</h3>
+        <p>Developed the questionnaire, conducted reliability testing (Cronbach's alpha &gt; 0.8), and refined items based on pilot feedback.</p>
+      </div>
+      <div class="step-item">
+        <p class="step-num">Step 2</p>
+        <h3>Data Collection &amp; Cleaning</h3>
+        <p>Collected 320 valid responses, cleaned the dataset, and verified normality assumptions for regression analysis.</p>
+      </div>
+      <div class="step-item">
+        <p class="step-num">Step 3</p>
+        <h3>Analysis &amp; Reporting</h3>
+        <p>Ran multiple regression in SPSS, interpreted coefficients, and compiled a research report with data visualizations and strategic implications.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="output">
+    <div class="container">
+      <h2>Key Output</h2>
+      <div class="output-list">
+        <a href="#" class="btn">View Research Paper</a>
+        <a href="#" class="btn">View Survey Instrument</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reflection">
+    <div class="container">
+      <h2>Reflection</h2>
+      <div class="reflection-grid">
+        <div class="reflection-col">
+          <h3>What I Learned</h3>
+          <ul>
+            <li>Social influence (peer recommendations, KOL reviews) was the strongest predictor &mdash; stronger than price</li>
+            <li>How to design rigorous survey research from hypothesis to statistical validation</li>
+          </ul>
+        </div>
+        <div class="reflection-col">
+          <h3>What I Would Improve</h3>
+          <ul>
+            <li>Add a qualitative component (interviews) to enrich understanding of the "why" behind statistical findings</li>
+            <li>Expand the sample beyond university students for greater generalizability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

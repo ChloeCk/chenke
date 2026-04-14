@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patagonia Brand Storytelling</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #FFFFFF; color: #1A1A1A; line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 38px 0; }
+    section:nth-of-type(odd) { background: #FFFFFF; }
+    section:nth-of-type(even) { background: #F7F9F5; }
+    h2 { font-size: 1.25rem; font-weight: 700; color: #1A1A1A; margin-bottom: 20px; }
+    p { font-size: 0.9rem; color: #4a4a4a; line-height: 1.7; }
+    .label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #6B8F4E; margin-bottom: 8px; }
+
+    .banner { background: #FFFFFF; padding: 60px 0 36px; border-bottom: 1px solid #f0f0f0; }
+    .back-link { display: inline-block; font-size: 0.82rem; font-weight: 500; color: #6B8F4E; text-decoration: none; margin-bottom: 24px; transition: opacity 0.2s; }
+    .back-link:hover { opacity: 0.7; }
+    .banner h1 { font-size: 2.1rem; font-weight: 700; color: #1F1F1F; line-height: 1.25; margin-bottom: 10px; }
+    .banner-subtitle { font-size: 1rem; color: #4A4A4A; margin-bottom: 18px; line-height: 1.5; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.72rem; font-weight: 500; padding: 4px 12px; border-radius: 20px; background: #EEF4E8; color: #5a7840; }
+
+    .image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .image-grid img { width: 100%; height: auto; object-fit: contain; border-radius: 10px; display: block; }
+
+    .btn-row { margin-top: 24px; }
+    .btn-dark { display: inline-block; padding: 10px 24px; background: #1A1A1A; color: #fff; border-radius: 24px; font-size: 0.82rem; font-weight: 500; text-decoration: none; transition: background 0.25s; }
+    .btn-dark:hover { background: #333; }
+
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .meta-grid ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .meta-grid ul li { font-size: 0.85rem; color: #4a4a4a; padding-left: 15px; position: relative; line-height: 1.55; }
+    .meta-grid ul li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #6B8F4E; }
+
+    @media (max-width: 680px) {
+      .image-grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .banner h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <div class="container">
+      <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+      <h1>Patagonia Brand Storytelling</h1>
+      <p class="banner-subtitle">Translating sustainability values into a cohesive visual narrative through structured storytelling and minimal design.</p>
+      <div class="tags">
+        <span class="tag">Brand</span>
+        <span class="tag">Visual</span>
+        <span class="tag">Storytelling</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="image-grid">
+        <img src="../assets/images/patagonia1.jpg" alt="Patagonia">
+        <img src="../assets/images/patagonia2.jpg" alt="Patagonia">
+        <img src="../assets/images/patagonia3.jpg" alt="Patagonia">
+        <img src="../assets/images/patagonia4.png" alt="Patagonia">
+      </div>
+      <div class="btn-row">
+        <a href="https://drive.google.com/file/d/1HliUP704DV5ZSAfEzQMC_zv8LwxsIDPj/preview" 
+        class="btn-dark" target="_blank">
+        View Full Case →
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="meta-grid">
+        <div>
+          <span class="label">My Contribution</span>
+          <p>Developed the visual storytelling framework and designed a consistent minimal system that communicates Patagonia's sustainability values with clarity and coherence.</p>
+        </div>
+        <div>
+          <span class="label">What This Demonstrates</span>
+          <ul>
+            <li>Brand narrative structuring and visual system design</li>
+            <li>Translating abstract values into clear, consistent visual language</li>
+            <li>Design as a communication tool — not decoration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

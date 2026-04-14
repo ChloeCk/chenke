@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 56px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #1F1F1F;
+      line-height: 1.6;
+      padding-top: 56px;
+    }
+
+    /* ── Navigation Bar ── */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-bar.scrolled {
+      border-bottom-color: rgba(107, 143, 78, 0.2);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #2D2D2D;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #888;
+      text-decoration: none;
+      transition: color 0.25s ease;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: #6B8F4E;
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #2D2D2D;
+    }
+
+    .nav-links a.active {
+      color: #6B8F4E;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 18px;
+      }
+      .nav-links a {
+        font-size: 0.76rem;
+      }
+      .nav-logo {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-logo {
+        display: none;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Typography ── */
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #4a4a4a;
+    }
+
+    small {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 64px 0;
+    }
+
+    section:nth-child(even) {
+      background-color: #F7F9F5;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1.5px solid #6B8F4E;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #6B8F4E;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #6B8F4E;
+      color: #fff;
+    }
+
+    /* ── 1. About Me ── */
+    #about-me .about-flex {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+    }
+
+    #about-me .about-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #about-me .profile-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: #DDEBDD;
+      object-fit: cover;
+      object-position: center 15%;
+      margin-bottom: 16px;
+    }
+
+    #about-me .about-left h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    #about-me .slogan {
+      font-size: 0.8rem;
+      color: #6B8F4E;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    #about-me .contact-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    #about-me .contact-icons a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid #6B8F4E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6B8F4E;
+      text-decoration: none;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    #about-me .contact-icons a:hover {
+      background: #6B8F4E;
+      color: #fff;
+    }
+
+    #about-me .contact-icons svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    #about-me .about-right h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6B8F4E;
+      margin-bottom: 8px;
+    }
+
+    #about-me .about-right .headline {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2D2D2D;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    #about-me .about-right .bio {
+      font-size: 0.92rem;
+      color: #4a4a4a;
+      line-height: 1.7;
+    }
+
+    /* ── 2. Selected Work ── */
+    #selected-work .work-scroll {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+
+    #selected-work .work-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    #selected-work .work-scroll::-webkit-scrollbar-thumb {
+      background: #6B8F4E;
+      border-radius: 4px;
+    }
+
+    #selected-work .work-scroll .card {
+      min-width: 280px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #selected-work .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    #selected-work .card .metric {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #6B8F4E;
+    }
+
+    #selected-work .card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #selected-work .card .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #DDEBDD;
+      color: #4a4a4a;
+    }
+
+    #selected-work .card .btn {
+      margin-top: auto;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      padding: 6px 16px;
+    }
+
+    /* ── 3. Info ── */
+    #info .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    #info .card h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6B8F4E;
+      margin-bottom: 16px;
+    }
+
+    #info .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #info .card ul li {
+      font-size: 0.9rem;
+      color: #4a4a4a;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    #info .card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #6B8F4E;
+    }
+
+    #info .edu-item {
+      margin-bottom: 16px;
+    }
+
+    #info .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    #info .edu-item .degree {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2D2D2D;
+    }
+
+    #info .edu-item .year {
+      font-size: 0.78rem;
+      color: #6B8F4E;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    #info .edu-item .school {
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    /* ── 4. Experience ── */
+    #experience .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      padding-left: 28px;
+    }
+
+    #experience .exp-list::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #6B8F4E;
+      opacity: 0.3;
+    }
+
+    #experience .exp-item {
+      position: relative;
+      padding-bottom: 24px;
+    }
+
+    #experience .exp-item:last-child {
+      padding-bottom: 0;
+    }
+
+    #experience .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 28px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #6B8F4E;
+      border: 2px solid #FFFFFF;
+    }
+
+    #experience .card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #experience .card .role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #2D2D2D;
+    }
+
+    #experience .card .company {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #6B8F4E;
+    }
+
+    #experience .card .meta {
+      font-size: 0.78rem;
+      color: #999;
+    }
+
+    #experience .card .summary {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #555;
+    }
+
+    #experience .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    #experience .card ul li {
+      font-size: 0.85rem;
+      color: #4a4a4a;
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    #experience .card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #6B8F4E;
+    }
+
+    #experience .card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    #experience .card .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #DDEBDD;
+      color: #4a4a4a;
+    }
+
+    /* ── 5. Projects ── */
+    #projects .project-category {
+      margin-bottom: 40px;
+    }
+
+    #projects .project-category:last-child {
+      margin-bottom: 0;
+    }
+
+    #projects .project-category > h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6B8F4E;
+      margin-bottom: 16px;
+    }
+
+    #projects .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    #projects .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #projects .card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2D2D2D;
+    }
+
+    #projects .card .result {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #6B8F4E;
+    }
+
+    #projects .card .role-line {
+      font-size: 0.82rem;
+      color: #777;
+      font-style: italic;
+    }
+
+    #projects .card .desc {
+      font-size: 0.85rem;
+      color: #4a4a4a;
+      line-height: 1.6;
+    }
+
+    #projects .card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #projects .card .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #DDEBDD;
+      color: #4a4a4a;
+    }
+
+    #projects .card .btn {
+      margin-top: auto;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      padding: 6px 16px;
+    }
+
+    /* ── 6. Skills ── */
+    .skills-table-wrap {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px 0;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      overflow-x: auto;
+    }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .skills-table thead th {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6B8F4E;
+      text-align: left;
+      padding: 14px 20px;
+      border-bottom: 2px solid #DDEBDD;
+    }
+
+    .skills-table tbody tr {
+      transition: background 0.2s ease;
+    }
+
+    .skills-table tbody tr:hover {
+      background: #F7F9F5;
+    }
+
+    .skills-table tbody td {
+      font-size: 0.88rem;
+      color: #4A4A4A;
+      padding: 13px 20px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .skills-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .skills-table tbody td:first-child {
+      color: #8A8A8A;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .skills-table tbody td:nth-child(2) {
+      font-weight: 700;
+      color: #1F1F1F;
+      white-space: nowrap;
+    }
+
+    /* ── 7. Awards ── */
+    .awards-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .timeline-group {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .timeline-year {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #6B8F4E;
+      padding-top: 8px;
+      text-align: right;
+    }
+
+    .timeline-group:first-child .timeline-year {
+      font-size: 1.15rem;
+    }
+
+    .timeline-body {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid #d8e8c8;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-group:first-child .timeline-body {
+      border-left-color: #6B8F4E;
+    }
+
+    .timeline-award {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .timeline-group:first-child .timeline-award {
+      box-shadow: 0 2px 14px rgba(107, 143, 78, 0.12);
+    }
+
+    .timeline-award-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2D2D2D;
+      line-height: 1.45;
+    }
+
+    .timeline-award-meta {
+      display: block;
+      font-size: 0.74rem;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    /* ── Career Focus ── */
+    .career-focus {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: #F7F9F5;
+      border-radius: 12px;
+      border-left: 3px solid #6B8F4E;
+    }
+
+    .career-focus-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6B8F4E;
+      margin-bottom: 6px;
+    }
+
+    .career-focus-text {
+      font-size: 0.88rem;
+      color: #3a3a3a;
+      line-height: 1.65;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      #about-me .about-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      #about-me .about-right .bio {
+        text-align: left;
+      }
+
+      #info .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #selected-work .work-scroll .card {
+        min-width: 240px;
+      }
+
+      .skills-table-wrap {
+        margin: 0 -8px;
+      }
+
+      .timeline-group {
+        grid-template-columns: 44px 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills-table thead th,
+      .skills-table tbody td {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+      }
+
+      .timeline-group {
+        grid-template-columns: 36px 1fr;
+        gap: 12px;
+      }
+
+      .timeline-year {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-bar" id="nav-bar">
+    <div class="nav-inner">
+      <a href="#about-me" class="nav-logo">Chloe Chen</a>
+      <ul class="nav-links">
+        <li><a href="#about-me" data-section="about-me">Home</a></li>
+        <li><a href="#experience" data-section="experience">Experience</a></li>
+        <li><a href="#projects" data-section="projects">Projects</a></li>
+        <li><a href="#skills" data-section="skills">Skills</a></li>
+        <li><a href="#awards" data-section="awards">Awards</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- About Me -->
+  <section id="about-me">
+    <div class="container">
+      <div class="about-flex">
+        <div class="about-left">
+          <img src="avatar.jpg" alt="Chen Ke" class="profile-photo">
+          <h1>Chen Ke (Chloe)</h1>
+          <p class="slogan">Adventurous. Brave. Creative.</p>
+          <div class="contact-icons">
+            <a href="mailto:kechen2025@163.com" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+            <a href="tel:+8617673788705" aria-label="Phone">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.2 2.2z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ke-chen-4ab960378" aria-label="LinkedIn" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="resume.pdf" aria-label="Resume" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2 5 5h-5V4zM6 20V4h5v7h7v9H6z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="about-right">
+          <h2>About Me</h2>
+          <p class="bio">
+            Hi, I'm Chen Ke (Chloe), currently a MSc in Marketing (Quantitative Stream) student at HKU Business School. I'm passionate about understanding consumer behavior across different cultural contexts, and exploring how brands can build meaningful connections in overseas markets through data-informed strategies. My most interested area lies in cross-border e-commerce, data-driven marketing, and the intersection of user insight and execution.
+          </p>
+          <div class="career-focus">
+            <p class="career-focus-label">Currently Seeking</p>
+            <p class="career-focus-text">Open to roles in Overseas Marketing, Cross-border E-commerce Operations, Brand Management, and Channel Marketing — where data meets brand and markets go global.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Work -->
+  <section id="selected-work">
+    <div class="container">
+      <h2>Selected Work</h2>
+      <div class="work-scroll">
+        <div class="card">
+          <h3>Cross-border Growth Case</h3>
+          <small>Scaling KOL-driven sales in Southeast Asia marketplace</small>
+          <p class="metric">+200% Sales Growth · 30M Reach · +12% GMV</p>
+          <p>Built and scaled 200+ KOL matrix, optimized marketplace conversion through A/B testing and keyword strategy.</p>
+          <div class="tags">
+            <span class="tag">KOL Seeding</span>
+            <span class="tag">Conversion Optimization</span>
+            <span class="tag">Marketplace Strategy</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Creator Network Case</h3>
+          <small>Building scalable KOL network in emerging markets</small>
+          <p class="metric">+25% Conversion · 1300+ Creators Managed</p>
+          <p>Developed a structured KOL database and incentive system to improve creator ROI and conversion efficiency.</p>
+          <div class="tags">
+            <span class="tag">Creator Acquisition</span>
+            <span class="tag">Incentive Design</span>
+            <span class="tag">Performance Analytics</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Integrated Campaign Case</h3>
+          <small>Driving Gen Z engagement through offline-online activation</small>
+          <p class="metric">+40% Participation · 3000+ Reach</p>
+          <p>Executed insight-driven campaign combining offline activation and social amplification.</p>
+          <div class="tags">
+            <span class="tag">Campaign Planning</span>
+            <span class="tag">Consumer Insight</span>
+            <span class="tag">Content Strategy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info -->
+  <section id="info">
+    <div class="container">
+      <div class="info-grid">
+        <div class="card">
+          <h3>Interests</h3>
+          <ul>
+            <li>Cross-border E-commerce &amp; Global Branding</li>
+            <li>Consumer Insights &amp; Data-driven Strategy</li>
+            <li>Cross-cultural Marketing</li>
+            <li>Travel &amp; Tennis</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <div class="edu-item">
+            <p class="year">2025 &ndash; 2026</p>
+            <p class="degree">Master of Science in Marketing</p>
+            <p class="school">The University of Hong Kong</p>
+          </div>
+          <div class="edu-item">
+            <p class="year">2021 &ndash; 2025</p>
+            <p class="degree">BBA Marketing Management (First Class)</p>
+            <p class="school">Beijing Normal &ndash; Hong Kong Baptist University</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <h2>Experience</h2>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="card">
+            <p class="role">Cross-Border Marketing Intern</p>
+            <p class="company">MINISO Group &ndash; TOPTOY (Malaysia Market, Lazada/Shopee)</p>
+            <p class="meta">Mar 2025 &ndash; Jun 2025 &middot; Zhuhai, China</p>
+            <p class="summary">Drove cross-border marketplace growth through KOL strategy and conversion optimization.</p>
+            <ul>
+              <li>Managed 300+ SKUs on Lazada/Shopee; optimized keywords and A/B tested visuals, increasing GMV by 12%</li>
+              <li>Built and managed 200+ KOL matrix; recruited 50+ creators (30M+ reach), driving 200% sales growth and bestseller sell-out</li>
+              <li>Supported TikTok/Instagram launch (U.S. market), growing 5,000+ followers and establishing engagement funnel</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Cross-border Marketplace</span>
+              <span class="tag">KOL Seeding Strategy</span>
+              <span class="tag">Conversion Optimization</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="card">
+            <p class="role">KOL Operations Intern</p>
+            <p class="company">Loklok (Overseas Renren Video APP, Philippines Market)</p>
+            <p class="meta">Jun 2024 &ndash; Aug 2024 &middot; Shanghai, China</p>
+            <p class="summary">Scaled creator ecosystem and improved conversion through data-driven KOL operations.</p>
+            <ul>
+              <li>Onboarded 20+ niche KOLs (10M+ reach), increasing membership conversion by 25%</li>
+              <li>Built and structured KOL database (1,300+ creators) with tiered performance management</li>
+              <li>Analyzed conversion funnels to optimize incentive strategy and improve cost efficiency</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Creator Acquisition</span>
+              <span class="tag">KOL Performance Analytics</span>
+              <span class="tag">Incentive Mechanism Design</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="card">
+            <p class="role">Marketing &amp; Corporate Communications Intern</p>
+            <p class="company">Zhuhai Coca-Cola Beverage Co., Ltd.</p>
+            <p class="meta">Nov 2023 &ndash; Dec 2023 &middot; Zhuhai, China</p>
+            <p class="summary">Supported regional marketing strategy through insight generation and campaign execution.</p>
+            <ul>
+              <li>Analyzed 10+ regional accounts across 6 dimensions; proposed content strategy adopted by team</li>
+              <li>Executed Zhuhai Marathon campaign, increasing participation by 40%</li>
+              <li>Conducted pricing research for industrial tourism project and supported strategy development</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Integrated Campaign Planning</span>
+              <span class="tag">Consumer Insight Research</span>
+              <span class="tag">Content Strategy</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="card">
+            <p class="role">Cross-Border Website Operations Intern</p>
+            <p class="company">SONGMICS Home Technology Co., Ltd. (Listed Company, US &amp; Germany DTC)</p>
+            <p class="meta">Jun 2023 &ndash; Aug 2023 &middot; Shenzhen, China</p>
+            <p class="summary">Improved organic traffic and search ranking through SEO content strategy.</p>
+            <ul>
+              <li>Published 10+ SEO articles generating 10,000+ clicks and improving rankings to Top 5</li>
+              <li>Optimized product content and built 20+ backlinks to increase organic visibility</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">SEO Content Strategy</span>
+              <span class="tag">Organic Traffic Growth</span>
+              <span class="tag">Keyword Optimization</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="card">
+            <p class="role">Cross-Border Operations Intern</p>
+            <p class="company">Wook Technology Co., Ltd. (S2B2C Platform, Southeast Asia Market)</p>
+            <p class="meta">Jun 2022 &ndash; Aug 2022 &middot; Shenzhen, China</p>
+            <p class="summary">Supported market entry and platform optimization for Southeast Asia expansion.</p>
+            <ul>
+              <li>Conducted market research on SEA e-commerce membership systems to support strategy</li>
+              <li>Identified UX issues and initiated product optimization project</li>
+              <li>Supported Indonesia market expansion, enabling each sales rep to acquire 20+ new users/month</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Market Entry Research</span>
+              <span class="tag">Platform Operations</span>
+              <span class="tag">User Retention Strategy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+
+      <!-- Competition Experience -->
+      <div class="project-category">
+        <h3>Competition Experience</h3>
+        <div class="project-grid">
+          <div class="card">
+            <h4>National Marketing Competition / CMAU 2024</h4>
+            <p class="result">Grand Prize &middot; Top 0.3%</p>
+            <p class="role-line">Data-driven growth strategy for digital banking through fitness ecosystem integration</p>
+            <div class="tags">
+              <span class="tag">Strategy</span>
+              <span class="tag">Data</span>
+              <span class="tag">Business Modeling</span>
+            </div>
+            <a href="projects/comp-marketing.html" class="btn">View Details &rarr;</a>
+          </div>
+          <div class="card">
+            <h4>L&rsquo;Or&eacute;al Brandstorm 2024</h4>
+            <p class="result">Top 200 &middot; China Region</p>
+            <p class="role-line">Tech-enabled product innovation for next-generation haircare experience</p>
+            <div class="tags">
+              <span class="tag">Product</span>
+              <span class="tag">Innovation</span>
+              <span class="tag">User Experience</span>
+            </div>
+            <a href="projects/comp-analytics.html" class="btn">View Details &rarr;</a>
+          </div>
+          <div class="card">
+            <h4>Coca-Cola Marketing Competition 2023</h4>
+            <p class="result">Runner-up &middot; Regional Final</p>
+            <p class="role-line">Emotion-driven integrated campaign for Gen Z engagement</p>
+            <div class="tags">
+              <span class="tag">Marketing Research</span>
+              <span class="tag">Consumer Insight</span>
+              <span class="tag">Campaign</span>
+            </div>
+            <a href="projects/comp-branding.html" class="btn">View Details &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coursework Projects -->
+      <div class="project-category">
+        <h3>Coursework Projects</h3>
+
+        <!-- Product & Strategy -->
+        <p style="font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:14px">Product &amp; Strategy</p>
+        <div class="project-grid" style="margin-bottom:32px">
+          <div class="card">
+            <h4>Instax NFC+ Smart Photo Paper</h4>
+            <p class="role-line">Embedded NFC chips directly into instant photo paper to extend interaction beyond capture</p>
+            <div class="tags">
+              <span class="tag">Product</span>
+              <span class="tag">Innovation</span>
+              <span class="tag">Interaction</span>
+              <span class="tag">Strategy</span>
+            </div>
+            <a href="projects/cw-pg-gtm.html" class="btn">View Case &rarr;</a>
+          </div>
+          <div class="card">
+            <h4>Lenovo X Bias Campaign</h4>
+            <p class="role-line">Integrated marketing campaign centered on gender bias and audience values</p>
+            <div class="tags">
+              <span class="tag">Campaign</span>
+              <span class="tag">Social Impact</span>
+              <span class="tag">Content Strategy</span>
+              <span class="tag">KOL</span>
+            </div>
+            <a href="projects/cw-pg-plg.html" class="btn">View Case &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Creative & Content -->
+        <p style="font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:14px">Creative &amp; Content</p>
+        <div class="project-grid" style="margin-bottom:32px">
+          <div class="card">
+            <h4>Patagonia Brand Storytelling</h4>
+            <p class="role-line">Translating sustainability values into a cohesive visual narrative through structured storytelling and minimal design</p>
+            <div class="tags">
+              <span class="tag">Brand</span>
+              <span class="tag">Visual</span>
+              <span class="tag">Storytelling</span>
+            </div>
+            <a href="projects/patagonia.html" class="btn">View Work &rarr;</a>
+          </div>
+          <div class="card">
+            <h4>Miu Miu Campaign</h4>
+            <p class="role-line">Digital-first campaign concept combining fashion aesthetics with immersive storytelling and AI-generated content</p>
+            <div class="tags">
+              <span class="tag">Campaign</span>
+              <span class="tag">Creative</span>
+              <span class="tag">Content</span>
+            </div>
+            <a href="projects/miumiu.html" class="btn">View Work &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Data & Consumer Insight -->
+        <p style="font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:14px">Data &amp; Consumer Insight</p>
+        <div class="project-grid">
+          <div class="card">
+            <h4>Blue Bottle Coffee – Consumer Insight Analysis</h4>
+            <p class="role-line">Combined offline field research with quantitative modeling to identify purchase behavior drivers</p>
+            <div class="tags">
+              <span class="tag">Research</span>
+              <span class="tag">ANOVA</span>
+              <span class="tag">Regression</span>
+              <span class="tag">Consumer Insight</span>
+            </div>
+            <a href="projects/cat-data-insight.html" class="btn">View Case &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2>Skills in Action</h2>
+      <div class="skills-table-wrap">
+        <table class="skills-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Skill</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>E-commerce &amp; Growth</td>
+              <td>Platform Operations</td>
+              <td>SKU management, listing optimization, keyword strategy on Shopee &amp; Lazada</td>
+            </tr>
+            <tr>
+              <td>E-commerce &amp; Growth</td>
+              <td>Conversion Optimization</td>
+              <td>A/B testing on creatives and product pages to improve CTR &amp; CVR</td>
+            </tr>
+            <tr>
+              <td>Data Analysis</td>
+              <td>Data Analysis</td>
+              <td>Python &amp; SPSS for user analysis, NLP, and survey modeling</td>
+            </tr>
+            <tr>
+              <td>Data Analysis</td>
+              <td>User Insight</td>
+              <td>Extracting behavioral patterns to support marketing and growth strategy</td>
+            </tr>
+            <tr>
+              <td>Marketing &amp; Content</td>
+              <td>KOL Marketing</td>
+              <td>Influencer sourcing, onboarding, briefing, and performance tracking</td>
+            </tr>
+            <tr>
+              <td>Marketing &amp; Content</td>
+              <td>Content Strategy</td>
+              <td>Localized content planning based on platform trends and audience insights</td>
+            </tr>
+            <tr>
+              <td>Marketing &amp; Content</td>
+              <td>Social Media</td>
+              <td>TikTok &amp; Instagram account operation and organic growth</td>
+            </tr>
+            <tr>
+              <td>Marketing &amp; Content</td>
+              <td>Content &amp; Design Tools</td>
+              <td>Canva, Xiumi for visual content creation and campaign materials</td>
+            </tr>
+            <tr>
+              <td>Strategy</td>
+              <td>Market Research</td>
+              <td>Consumer and competitor analysis for positioning and campaign planning</td>
+            </tr>
+            <tr>
+              <td>Strategy</td>
+              <td>Growth Strategy</td>
+              <td>Funnel design and AISAS-based marketing strategy development</td>
+            </tr>
+            <tr>
+              <td>General</td>
+              <td>Project Management</td>
+              <td>Cross-functional coordination and end-to-end project execution</td>
+            </tr>
+            <tr>
+              <td>General</td>
+              <td>Office &amp; Productivity</td>
+              <td>Microsoft Excel and PowerPoint for analysis, reporting, and presentations</td>
+            </tr>
+            <tr>
+              <td>Language</td>
+              <td>English</td>
+              <td>Full professional proficiency (IELTS 7.5, CET-6: 616)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <section id="awards">
+    <div class="container">
+      <h2>Awards &amp; Honors</h2>
+      <div class="awards-timeline">
+
+        <!-- 2025 -->
+        <div class="timeline-group">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-body">
+            <div class="timeline-award">
+              <span class="timeline-award-title">HKBU Scholastic Award (Top 2% in the program)</span>
+              <span class="timeline-award-meta">Nov. 2025 &middot; Hong Kong Baptist University</span>
+            </div>
+            <div class="timeline-award">
+              <span class="timeline-award-title">First Class Award in the 2024&ndash;2025 Academic Year (Top 8%)</span>
+              <span class="timeline-award-meta">Nov. 2025 &middot; Beijing Normal Hong Kong Baptist University</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2024 -->
+        <div class="timeline-group">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-body">
+            <div class="timeline-award">
+              <span class="timeline-award-title">National Special Prize, 3rd CMAU National Market Research and Business Planning Competition</span>
+              <span class="timeline-award-meta">Jun. 2024 &middot; Chinese Marketing Association of Universities (CMAU)</span>
+            </div>
+            <div class="timeline-award">
+              <span class="timeline-award-title">Diamond Award, UIC Student Leadership Path Programme (Highest Level)</span>
+              <span class="timeline-award-meta">Apr. 2024 &middot; Beijing Normal Hong Kong Baptist University</span>
+            </div>
+            <div class="timeline-award">
+              <span class="timeline-award-title">Top 200, L&rsquo;Or&eacute;al BRANDSTORM Business Competition (Mainland China)</span>
+              <span class="timeline-award-meta">Apr. 2024 &middot; L&rsquo;Or&eacute;al North Asia and China</span>
+            </div>
+            <div class="timeline-award">
+              <span class="timeline-award-title">First Class Award in the 2023&ndash;2024 Academic Year (Top 8%)</span>
+              <span class="timeline-award-meta">Nov. 2024 &middot; Beijing Normal Hong Kong Baptist University</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2023 -->
+        <div class="timeline-group">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-body">
+            <div class="timeline-award">
+              <span class="timeline-award-title">Runner-up, Coca-Cola Cup Zhuhai College Students&rsquo; Marketing Competition</span>
+              <span class="timeline-award-meta">Nov. 2023 &middot; Zhuhai Coca-Cola Beverage Co., Ltd.</span>
+            </div>
+            <div class="timeline-award">
+              <span class="timeline-award-title">First Class Award in the 2022&ndash;2023 Academic Year (Top 8%)</span>
+              <span class="timeline-award-meta">Nov. 2023 &middot; Beijing Normal Hong Kong Baptist University</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2022 -->
+        <div class="timeline-group">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-body">
+            <div class="timeline-award">
+              <span class="timeline-award-title">First Class Award in the 2021&ndash;2022 Academic Year (GPA &ge; 3.70)</span>
+              <span class="timeline-award-meta">Nov. 2022 &middot; Beijing Normal Hong Kong Baptist University</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ── Navbar: shadow on scroll ──
+    const navBar = document.getElementById('nav-bar');
+    window.addEventListener('scroll', () => {
+      navBar.classList.toggle('scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    // ── Active nav link on scroll ──
+    const sections = ['about-me', 'experience', 'projects', 'skills', 'awards'];
+    const navAnchors = document.querySelectorAll('.nav-links a[data-section]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navAnchors.forEach(a => {
+            a.classList.toggle('active', a.dataset.section === id);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-40% 0px -55% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
